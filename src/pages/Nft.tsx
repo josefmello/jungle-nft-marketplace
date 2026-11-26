@@ -11,8 +11,13 @@ import { useAdicionarAoCarrinho, useAlternarFavorito, useFavoritos, useNft } fro
 import { useSessao } from '@/state/sessao'
 import { tempoReal } from '@/state/tempo-real'
 
+// a rota reaproveita o componente quando só o id muda; a key zera foto, quantidade e aviso a cada NFT
 export function PaginaNft() {
   const { id } = useParams({ from: '/nft/$id' })
+  return <DetalheNft key={id} id={id} />
+}
+
+function DetalheNft({ id }: { id: string }) {
   const nft = useNft(id)
   const { usuario } = useSessao()
   const favs = useFavoritos()

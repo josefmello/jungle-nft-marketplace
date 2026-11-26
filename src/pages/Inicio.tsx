@@ -32,7 +32,11 @@ export function PaginaInicio() {
   const chaveFaixa = `${busca.precoMin ?? ''}|${busca.precoMax ?? ''}`
   const [faixaVista, setFaixaVista] = useState(chaveFaixa)
   if (chaveFaixa !== faixaVista) { setFaixaVista(chaveFaixa); setFaixa({ min: busca.precoMin ?? '', max: busca.precoMax ?? '' }) }
-  const faixaInvalida = !!faixa.min && !!faixa.max && Number(faixa.min) > Number(faixa.max)
+  // mesma regra da URL (router.tsx): número com ponto opcional. Valor malformado avisa em vez de ser ignorado calado
+  const numeroOk = (v: string) => !v || /^\d+(\.\d+)?$/.test(v)
+  const erroFaixa = !numeroOk(faixa.min) || !numeroOk(faixa.max) ? 'Use só números, como 1.5.'
+    : faixa.min && faixa.max && Number(faixa.min) > Number(faixa.max) ? 'O mínimo precisa ser menor que o máximo.' : ''
+  const faixaInvalida = !!erroFaixa
 
   const marcar = (id: string, on: boolean) => {
     const atual = new Set(busca.categoria ?? [])
@@ -93,7 +97,7 @@ export function PaginaInicio() {
                     className="mt-1 h-9 w-full rounded border border-input bg-background px-2 text-sm" />
                 </label>
               </div>
-              {faixaInvalida && <p id="faixa-erro" role="alert" className="mt-1 text-xs text-destructive">O mínimo precisa ser menor que o máximo.</p>}
+              {faixaInvalida && <p id="faixa-erro" role="alert" className="mt-1 text-xs text-destructive">{erroFaixa}</p>}
               <Button type="submit" size="sm" className="mt-3" disabled={faixaInvalida}>Aplicar</Button>
             </fieldset>
           </form>
