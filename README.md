@@ -61,8 +61,8 @@ Build de produção, mediana de 3 rodadas, página inicial (relatórios em [`lig
 
 | perfil | desempenho | acessibilidade | boas práticas | SEO | LCP | CLS | TBT |
 |---|---|---|---|---|---|---|---|
-| celular | 99 | 100 | 100 | 100 | 0,8 s | 0,008 | 118 ms |
-| desktop | 100 | 100 | 100 | 100 | 0,7 s | 0,003 | 0 ms |
+| celular | 100 | 100 | 100 | 100 | 0,9 s | 0 | 80 ms |
+| desktop | 100 | 100 | 100 | 100 | 0,7 s | 0,002 | 0 ms |
 
 As páginas além da inicial são carregadas sob demanda (cada uma tem 5–9 KB).
 
@@ -75,8 +75,9 @@ As decisões e o porquê de cada uma estão em [ARCHITECTURE.md](ARCHITECTURE.md
 
 ## O que ficou fora e por quê
 
-- **Imagens:** são as 4 artes do Figma do desafio, recortadas e convertidas para WebP (~30 KB cada), em
-  `public/nfts/`. Como no Figma, os 64 NFTs do catálogo repetem esses 4 personagens.
+- **Imagens:** as 4 artes do Figma do desafio mais 12 feitas no mesmo estilo (gerada com IA a partir
+  das 4 como referência), recortadas e em WebP (~30 KB cada), em `public/nfts/`. São 16 personagens
+  distribuídos entre os 64 NFTs.
 - **"Criadores" e "Aprenda":** aparecem no menu como "em breve"; não fazem parte do fluxo de compra.
 - **Newsletter:** valida o e-mail e avisa que ainda não está disponível, em vez de fingir um envio.
 - **Carteira cripto real (MetaMask etc.):** a carteira é um endereço cadastrado no perfil; não há

@@ -3,7 +3,7 @@
 import type { Carrinho, Carteira, EventoAtividade, EventoNft, EventoPedido, Nft, Pedido, Usuario } from '@/api/contracts'
 import { CARTEIRAS_SEED, gerarNfts, USUARIOS_SEED } from './fixtures'
 
-const CHAVE = 'jng-mock-db-v2'
+const CHAVE = 'jng-mock-db-v3'
 const CHAVE_CENARIO = 'jng-mock-cenario'
 
 export type UsuarioDb = Usuario & { senhaHash: string }

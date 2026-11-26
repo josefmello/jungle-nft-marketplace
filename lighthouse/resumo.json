@@ -1,17 +1,17 @@
 {
   "mobile": {
-    "performance": 99,
+    "performance": 100,
     "accessibility": 100,
     "best-practices": 100,
     "seo": 100,
-    "lcpMs": 775,
-    "cls": 0.008,
-    "tbtMs": 118,
+    "lcpMs": 918,
+    "cls": 0,
+    "tbtMs": 80,
     "rodadas": {
       "performance": [
-        99,
-        99,
-        99
+        100,
+        100,
+        100
       ],
       "accessibility": [
         100,
@@ -36,7 +36,7 @@
     "best-practices": 100,
     "seo": 100,
     "lcpMs": 701,
-    "cls": 0.003,
+    "cls": 0.002,
     "tbtMs": 0,
     "rodadas": {
       "performance": [
