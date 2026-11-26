@@ -8,7 +8,7 @@ src/
   state/       TanStack Query (cache), sessão, tempo real. Componentes nunca chamam a API direto.
   pages/       uma por rota. Compõem hooks de state/ e componentes.
   components/  apresentação (ui/ = shadcn em Base UI; o resto, do domínio).
-  lib/         funções puras: dinheiro (eth.ts), arte gerada (arte.ts).
+  lib/         funções puras: dinheiro (eth.ts), imagens do Figma (imagens.ts).
   mocks/       MSW: handlers REST, socket, banco em localStorage, cenários.
 ```
 

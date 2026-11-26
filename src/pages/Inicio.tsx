@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { CardNft, CardNftEsqueleto } from '@/components/nft/CardNft'
 import { useCatalogo, useCategorias } from '@/state/hooks'
-import { arteSvg } from '@/lib/arte'
+import { arteFigma } from '@/lib/imagens'
 
 const rota = getRouteApi('/')
 const POR_PAGINA = 9
@@ -53,7 +53,7 @@ export function PaginaInicio() {
           <p className="mt-4 max-w-[557px] text-sm leading-6 text-muted-foreground">Descubra NFTs selecionados de criadores emergentes e consagrados. Colecione arte digital rara, apoie artistas e tenha uma parte da cultura da internet.</p>
           <Button size="lg" className="mt-8 font-bold uppercase" onClick={() => document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' })}>Explorar</Button>
         </div>
-        <img src={arteSvg(42, 0)} alt="Arte em destaque da coleção Kurio" width={360} height={360} fetchPriority="high" className="hidden aspect-square w-[360px] rounded-2xl object-cover md:block" />
+        <img src={arteFigma(0)} alt="Arte em destaque da coleção Kurio" width={360} height={360} fetchPriority="high" className="hidden aspect-square w-[360px] rounded-2xl object-cover md:block" />
       </section>
 
       <section id="catalogo" className="grid scroll-mt-4 gap-8 lg:grid-cols-[280px_1fr]" aria-labelledby="titulo-catalogo">

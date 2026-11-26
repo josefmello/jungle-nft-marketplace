@@ -1,6 +1,6 @@
 // Fixtures determinísticas: a mesma semente gera sempre o mesmo catálogo, então testes e demonstração batem.
 import type { Carteira, Categoria, Nft } from '@/api/contracts'
-import { arteSvg } from '@/lib/arte'
+import { arteFigma } from '@/lib/imagens'
 
 export const CATEGORIAS: Omit<Categoria, 'total'>[] = [
   { id: 'arte-digital', nome: 'Arte digital' },
@@ -43,7 +43,7 @@ export function gerarNfts(): Nft[] {
       nome: `${ADJ[i % ADJ.length]} ${SUB[Math.floor(i / ADJ.length) % SUB.length]} #${String(i + 1).padStart(3, '0')}`,
       criador: CRIADORES[i % CRIADORES.length],
       categoriaId: cat.id,
-      imagens: [arteSvg(i + 1, 0), arteSvg(i + 1, 1), arteSvg(i + 1, 2)],
+      imagens: [arteFigma(i), arteFigma(i), arteFigma(i)], // como no Figma: a galeria repete a mesma arte
       descricao: `Peça ${i + 1} da coleção ${cat.nome}. Arte digital única, com propriedade registrada na rede simulada.`,
       criadoEm: new Date(Date.UTC(2026, 9, 1) + i * 36e5 * 17).toISOString(),
       emAlta: Math.floor(r() * 1000),

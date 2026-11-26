@@ -4,9 +4,9 @@
     "accessibility": 100,
     "best-practices": 100,
     "seo": 100,
-    "lcpMs": 1761,
+    "lcpMs": 775,
     "cls": 0.008,
-    "tbtMs": 35,
+    "tbtMs": 118,
     "rodadas": {
       "performance": [
         99,
@@ -35,7 +35,7 @@
     "accessibility": 100,
     "best-practices": 100,
     "seo": 100,
-    "lcpMs": 654,
+    "lcpMs": 701,
     "cls": 0.003,
     "tbtMs": 0,
     "rodadas": {

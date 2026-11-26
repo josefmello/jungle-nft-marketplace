@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
 import { useCatalogo } from '@/state/hooks'
-import { arteSvg } from '@/lib/arte'
+import { arteFigma } from '@/lib/imagens'
 import { formatEth } from '@/lib/eth'
 import { buttonVariants } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -34,8 +34,8 @@ export function OfertaDestaque() {
 }
 
 const BANNERS = [
-  { seed: 7, titulo: 'Lançamentos gênesis de edição limitada', texto: 'Colecione edições escassas diretamente dos criadores no momento da revelação.', aba: 'novos' as const },
-  { seed: 19, titulo: 'Arte digital selecionada e muito mais', texto: 'Explore peças em alta, coleções de música e obras digitais que definem a cultura.', aba: 'em_alta' as const },
+  { seed: 1, titulo: 'Lançamentos gênesis de edição limitada', texto: 'Colecione edições escassas diretamente dos criadores no momento da revelação.', aba: 'novos' as const },
+  { seed: 2, titulo: 'Arte digital selecionada e muito mais', texto: 'Explore peças em alta, coleções de música e obras digitais que definem a cultura.', aba: 'em_alta' as const },
 ]
 
 export function BannersColecao() {
@@ -43,7 +43,7 @@ export function BannersColecao() {
     <section className="mt-16 grid gap-6 md:grid-cols-2" aria-label="Coleções em evidência">
       {BANNERS.map((b) => (
         <article key={b.seed} className="grid grid-cols-[120px_minmax(0,1fr)] items-center gap-4 rounded bg-card p-4 sm:grid-cols-[160px_minmax(0,1fr)]">
-          <img src={arteSvg(b.seed, 1)} alt="" width={160} height={160} loading="lazy" className="aspect-square w-full rounded-lg object-cover" />
+          <img src={arteFigma(b.seed)} alt="" width={160} height={160} loading="lazy" className="aspect-square w-full rounded-lg object-cover" />
           <div>
             <h2 className="font-bold">{b.titulo}</h2>
             <p className="mt-2 text-sm text-muted-foreground">{b.texto}</p>
@@ -57,9 +57,9 @@ export function BannersColecao() {
 
 // Conteúdo editorial: fixo de propósito (não há CMS no escopo). Links desligados para não levar a página vazia.
 const POSTS = [
-  { seed: 31, data: '2026-11-18', titulo: 'O que torna uma edição limitada valiosa', resumo: 'Escassez, procedência e o papel do criador no valor de longo prazo.' },
-  { seed: 44, data: '2026-11-09', titulo: 'Guia rápido de carteiras para colecionadores', resumo: 'Como escolher a rede certa e guardar sua coleção com segurança.' },
-  { seed: 58, data: '2026-10-27', titulo: 'Bastidores: como nasce uma coleção gênesis', resumo: 'Do primeiro esboço à revelação, contado por quem cria.' },
+  { seed: 3, data: '2026-11-18', titulo: 'O que torna uma edição limitada valiosa', resumo: 'Escassez, procedência e o papel do criador no valor de longo prazo.' },
+  { seed: 0, data: '2026-11-09', titulo: 'Guia rápido de carteiras para colecionadores', resumo: 'Como escolher a rede certa e guardar sua coleção com segurança.' },
+  { seed: 1, data: '2026-10-27', titulo: 'Bastidores: como nasce uma coleção gênesis', resumo: 'Do primeiro esboço à revelação, contado por quem cria.' },
 ]
 
 export function DiarioCunhagem() {
@@ -72,7 +72,7 @@ export function DiarioCunhagem() {
         {POSTS.map((p) => (
           <li key={p.seed}>
             <article className="h-full rounded bg-card p-3">
-              <img src={arteSvg(p.seed, 2)} alt="" width={360} height={200} loading="lazy" className="aspect-[16/9] w-full rounded-lg object-cover" />
+              <img src={arteFigma(p.seed)} alt="" width={360} height={200} loading="lazy" className="aspect-[16/9] w-full rounded-lg object-cover object-top" />
               <time dateTime={p.data} className="mt-3 block text-xs text-muted-foreground">{fmt.format(new Date(`${p.data}T12:00:00`))}</time>
               <h3 className="mt-1 font-bold">{p.titulo}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{p.resumo}</p>
