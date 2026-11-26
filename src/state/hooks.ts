@@ -28,16 +28,19 @@ export function useAlternarFavorito() {
   const qc = useQueryClient()
   const { usuario } = useSessao()
   const chave = chaves.favoritos(usuario?.id ?? null)
+  const aplicar = (nftId: string, favoritar: boolean) =>
+    qc.setQueryData<string[]>(chave, (l = []) => (favoritar ? [...new Set([...l, nftId])] : l.filter((x) => x !== nftId)))
   return useMutation({
+    mutationKey: ['favoritar'],
     mutationFn: ({ nftId, favoritar }: { nftId: string; favoritar: boolean }) => (favoritar ? api.favoritar(nftId) : api.desfavoritar(nftId)),
     onMutate: async ({ nftId, favoritar }) => {
       await qc.cancelQueries({ queryKey: chave })
-      const anterior = qc.getQueryData<string[]>(chave) ?? []
-      qc.setQueryData<string[]>(chave, favoritar ? [...new Set([...anterior, nftId])] : anterior.filter((x) => x !== nftId))
-      return { anterior }
+      aplicar(nftId, favoritar)
     },
-    onError: (e, _v, ctx) => { if (ctx) qc.setQueryData(chave, ctx.anterior); toast.error('Não deu para salvar o favorito.', { description: (e as Error).message }) },
-    onSettled: () => qc.invalidateQueries({ queryKey: chave }),
+    // desfaz só ESTE clique (não restaura uma foto antiga, que apagaria outros cliques em andamento)
+    onError: (e, { nftId, favoritar }) => { aplicar(nftId, !favoritar); toast.error('Não deu para salvar o favorito.', { description: (e as Error).message }) },
+    // só confere com o servidor quando o último clique terminar; antes disso o refetch traria um estado intermediário
+    onSettled: () => { if (qc.isMutating({ mutationKey: ['favoritar'] }) === 1) qc.invalidateQueries({ queryKey: chave }) },
   })
 }
 

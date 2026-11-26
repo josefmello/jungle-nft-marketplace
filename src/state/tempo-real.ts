@@ -55,7 +55,8 @@ class TempoReal {
 
   receberNft(e: EventoNft) {
     if (!this.novo(e.id)) return
-    const atual = this.versaoNft.get(e.recurso.id) ?? queryClient.getQueryData<Nft>(chaves.nft(e.recurso.id))?.versao ?? 0
+    // a maior versão conhecida vence: a do último evento ou a que a REST trouxe para o cache
+    const atual = Math.max(this.versaoNft.get(e.recurso.id) ?? 0, queryClient.getQueryData<Nft>(chaves.nft(e.recurso.id))?.versao ?? 0)
     if (e.versao <= atual) return
     this.versaoNft.set(e.recurso.id, e.versao)
     queryClient.setQueryData<Nft>(chaves.nft(e.recurso.id), e.dados)
