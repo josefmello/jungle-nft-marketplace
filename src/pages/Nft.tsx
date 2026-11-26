@@ -5,6 +5,7 @@ import { toast } from 'sonner'
 import { ApiError } from '@/api/client'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
+import { VitrineNfts } from '@/components/nft/VitrineNfts'
 import { formatEth, multEth } from '@/lib/eth'
 import { useAdicionarAoCarrinho, useAlternarFavorito, useFavoritos, useNft } from '@/state/hooks'
 import { useSessao } from '@/state/sessao'
@@ -120,6 +121,25 @@ export function PaginaNft() {
           </dl>
         </div>
       </div>
+
+      <section className="mt-12 rounded bg-card p-6" aria-labelledby="titulo-detalhes">
+        <h2 id="titulo-detalhes" className="border-b border-border pb-3 font-bold text-text-accent">Detalhes do NFT</h2>
+        <p className="mt-4 text-sm leading-6 text-muted-foreground">{n.descricao}</p>
+        <table className="mt-6 w-full text-left text-sm">
+          <caption className="sr-only">Edições de {n.nome}</caption>
+          <thead className="text-xs text-muted-foreground"><tr><th scope="col" className="pb-2 font-normal">Edição</th><th scope="col" className="pb-2 font-normal">Preço</th><th scope="col" className="pb-2 font-normal">Disponível</th><th scope="col" className="pb-2 font-normal">Limite por pedido</th></tr></thead>
+          <tbody>
+            {n.edicoes.map((e) => (
+              <tr key={e.id} className="border-t border-border">
+                <td className="py-2">{e.nome}</td><td className="py-2 text-text-accent">{formatEth(e.precoEth)}</td>
+                <td className="py-2">{e.disponivel === 0 ? 'Esgotada' : e.disponivel}</td><td className="py-2">{e.limitePorPedido}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <VitrineNfts titulo="Mais desta coleção" filtros={{ categorias: [n.categoriaId] }} excluir={n.id} />
     </article>
   )
 }

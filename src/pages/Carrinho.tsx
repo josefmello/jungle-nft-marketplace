@@ -6,6 +6,7 @@ import { ApiError } from '@/api/client'
 import { api } from '@/api/endpoints'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
+import { VitrineNfts } from '@/components/nft/VitrineNfts'
 import { ResumoValores } from '@/components/carrinho/ResumoValores'
 import { formatEth, multEth } from '@/lib/eth'
 import { useAlterarQuantidade, useCarrinho, useCotacao, useRemoverItem } from '@/state/hooks'
@@ -110,6 +111,7 @@ export function PaginaCarrinho() {
           </aside>
         </div>
       )}
+      <VitrineNfts titulo="Colecionadores também viram" filtros={{ aba: 'em_alta', ordem: 'em_alta' }} />
     </div>
   )
 }

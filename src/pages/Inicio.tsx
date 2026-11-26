@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { BannersColecao, DiarioCunhagem, OfertaDestaque } from '@/components/inicio/SecoesInicio'
 import { getRouteApi, useNavigate } from '@tanstack/react-router'
 import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react'
 import type { Aba, Ordenacao } from '@/api/contracts'
@@ -154,6 +155,10 @@ export function PaginaInicio() {
           </div>
         </div>
       </section>
+
+      <OfertaDestaque />
+      <BannersColecao />
+      <DiarioCunhagem />
     </>
   )
 }
