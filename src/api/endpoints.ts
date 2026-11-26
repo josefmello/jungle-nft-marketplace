@@ -1,5 +1,5 @@
 // Uma função por operação REST, tipada pelos contratos. Os hooks (TanStack Query) chamam só isto.
-import type { Carrinho, Carteira, Categoria, Cotacao, FiltrosCatalogo, Nft, Pagina, Pedido, Rede, Sessao, Usuario } from './contracts'
+import type { Avaliacoes, Carrinho, Carteira, Categoria, Cotacao, FiltrosCatalogo, Nft, Pagina, Pedido, Rede, Sessao, Usuario } from './contracts'
 import { http } from './client'
 
 const dados = <T,>(p: Promise<{ data: T }>) => p.then((r) => r.data)
@@ -26,6 +26,7 @@ export const api = {
     return dados<Pagina<Nft>>(http.get('/nfts', { params: p, signal }))
   },
   nft: (id: string, signal?: AbortSignal) => dados<Nft>(http.get(`/nfts/${id}`, { signal })),
+  avaliacoes: (id: string, signal?: AbortSignal) => dados<Avaliacoes>(http.get(`/nfts/${id}/reviews`, { signal })),
 
   // favoritos
   favoritos: () => dados<string[]>(http.get('/favorites')),

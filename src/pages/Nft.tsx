@@ -7,7 +7,9 @@ import { Button, buttonVariants } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { VitrineNfts } from '@/components/nft/VitrineNfts'
 import { formatEth, multEth } from '@/lib/eth'
-import { useAdicionarAoCarrinho, useAlternarFavorito, useFavoritos, useNft } from '@/state/hooks'
+import { useAdicionarAoCarrinho, useAlternarFavorito, useAvaliacoes, useCategorias, useFavoritos, useNft } from '@/state/hooks'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Estrelas, ListaAvaliacoes } from '@/components/nft/Avaliacoes'
 import { useSessao } from '@/state/sessao'
 import { tempoReal } from '@/state/tempo-real'
 
@@ -25,6 +27,9 @@ function DetalheNft({ id }: { id: string }) {
   const adicionar = useAdicionarAoCarrinho()
   const navegar = useNavigate()
   const [foto, setFoto] = useState(0)
+  const [aba, setAba] = useState<'detalhes' | 'avaliacoes'>('detalhes')
+  const avaliacoes = useAvaliacoes(id)
+  const categorias = useCategorias()
   const [edicaoId, setEdicaoId] = useState<string | null>(null)
   const [qtd, setQtd] = useState(1)
 
@@ -83,6 +88,13 @@ function DetalheNft({ id }: { id: string }) {
             <h1 className="text-2xl font-bold">{n.nome}</h1>
             <p className="mt-1 text-sm text-muted-foreground">por {n.criador}</p>
             {edicao && <p className="mt-2 text-xl font-bold text-text-accent">{formatEth(edicao.precoEth)}</p>}
+            {avaliacoes.data && (
+              <button type="button" aria-label={`${avaliacoes.data.total} avaliações de colecionadores, nota média ${avaliacoes.data.media.toLocaleString('pt-BR', { minimumFractionDigits: 1 })} de 5`} onClick={() => { setAba('avaliacoes'); document.getElementById('sobre-nft')?.scrollIntoView({ behavior: 'smooth' }) }}
+                className="mt-1 inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-text-accent">
+                <Estrelas nota={avaliacoes.data.media} tamanho="size-3" />
+                <span aria-hidden>{avaliacoes.data.total} avaliações de colecionadores</span>
+              </button>
+            )}
           </div>
           <div>
             <h2 className="text-sm font-bold">Sobre este NFT:</h2>
@@ -122,14 +134,18 @@ function DetalheNft({ id }: { id: string }) {
           </div>
           <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs text-muted-foreground">
             <dt>ID do token:</dt><dd>#{n.id.replace('nft-', '').padStart(4, '0')}</dd>
-            <dt>Coleção:</dt><dd>{n.categoriaId}</dd>
+            <dt>Coleção:</dt><dd>{categorias.data?.find((c) => c.id === n.categoriaId)?.nome ?? n.categoriaId}</dd>
           </dl>
         </div>
       </div>
 
-      <section className="mt-12 rounded bg-card p-6" aria-labelledby="titulo-detalhes">
-        <h2 id="titulo-detalhes" className="border-b border-border pb-3 font-bold text-text-accent">Detalhes do NFT</h2>
-        <p className="mt-4 text-sm leading-6 text-muted-foreground">{n.descricao}</p>
+      <Tabs id="sobre-nft" value={aba} onValueChange={(v) => setAba(v as 'detalhes' | 'avaliacoes')} className="mt-12 rounded bg-card p-6">
+        <TabsList activateOnFocus variant="line" className="w-full justify-start gap-6 border-b border-border" aria-label="Sobre o NFT">
+          <TabsTrigger value="detalhes" className="flex-none font-bold">Detalhes do NFT</TabsTrigger>
+          <TabsTrigger value="avaliacoes" className="flex-none font-bold">Avaliações de colecionadores{avaliacoes.data ? ` (${avaliacoes.data.total})` : ''}</TabsTrigger>
+        </TabsList>
+        <TabsContent value="detalhes">
+        <p className="text-sm leading-6 text-muted-foreground">{n.descricao}</p>
         <table className="mt-6 w-full text-left text-sm">
           <caption className="sr-only">Edições de {n.nome}</caption>
           <thead className="text-xs text-muted-foreground"><tr><th scope="col" className="pb-2 font-normal">Edição</th><th scope="col" className="pb-2 font-normal">Preço</th><th scope="col" className="pb-2 font-normal">Disponível</th><th scope="col" className="pb-2 font-normal">Limite por pedido</th></tr></thead>
@@ -142,7 +158,11 @@ function DetalheNft({ id }: { id: string }) {
             ))}
           </tbody>
         </table>
-      </section>
+        </TabsContent>
+        <TabsContent value="avaliacoes">
+          <ListaAvaliacoes dados={avaliacoes.data} carregando={avaliacoes.isPending} erro={avaliacoes.isError} />
+        </TabsContent>
+      </Tabs>
 
       <VitrineNfts titulo="Mais desta coleção" filtros={{ categorias: [n.categoriaId] }} excluir={n.id} />
     </article>

@@ -6,6 +6,7 @@ export const chaves = {
   catalogo: (f: FiltrosCatalogo) => ['catalogo', f] as const,
   catalogoTodos: ['catalogo'] as const,
   nft: (id: string) => ['nft', id] as const,
+  avaliacoes: (id: string) => ['nft', id, 'avaliacoes'] as const,
   sessao: ['sessao'] as const,
   privado: (uid: string | null) => ['privado', uid ?? 'visitante'] as const,
   favoritos: (uid: string | null) => ['privado', uid ?? 'visitante', 'favoritos'] as const,

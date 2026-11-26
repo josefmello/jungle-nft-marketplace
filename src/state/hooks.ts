@@ -15,6 +15,9 @@ export function useCatalogo(f: FiltrosCatalogo) {
   // (resposta fora de ordem nunca sobrescreve a atual, porque cada chave só recebe a sua própria resposta)
   return useQuery({ queryKey: chaves.catalogo(f), queryFn: ({ signal }) => api.nfts(f, signal), placeholderData: keepPreviousData })
 }
+export function useAvaliacoes(id: string) {
+  return useQuery({ queryKey: chaves.avaliacoes(id), queryFn: ({ signal }) => api.avaliacoes(id, signal), staleTime: 5 * 60_000 })
+}
 export function useNft(id: string) {
   return useQuery({ queryKey: chaves.nft(id), queryFn: ({ signal }) => api.nft(id, signal), retry: (n, e) => n < 2 && e instanceof ApiError && e.transitorio })
 }

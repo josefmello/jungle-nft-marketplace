@@ -4,7 +4,7 @@ import { delay, http, HttpResponse } from 'msw'
 import type { Carrinho, Carteira, Cotacao, ErroApi, FiltrosCatalogo, Nft, Pagina, Pedido, Rede, Sessao, Usuario } from '@/api/contracts'
 import { compararEth, multEth, pctEth, somaEth, subEth } from '@/lib/eth'
 import { atualizarNft, carregar, cenario, db, emitirPedido, hashSenha, novoId, salvar, type CotacaoDb, type UsuarioDb } from './db'
-import { CATEGORIAS, CUPONS } from './fixtures'
+import { CATEGORIAS, CUPONS, avaliacoesDe } from './fixtures'
 
 export const API = '/api'
 const TAXA_REDE: Record<Rede, string> = { ethereum: '0.016', polygon: '0.002', base: '0.004' }
@@ -231,6 +231,11 @@ export const handlers = [
     const f = await condicoes(); if (f) return f
     const n = db().nfts.find((x) => x.id === params.id)
     return n ? HttpResponse.json(n) : erro(404, 'NAO_ENCONTRADO', 'Esse NFT não existe ou foi removido.')
+  }),
+  http.get(`${API}/nfts/:id/reviews`, async ({ params }) => {
+    const f = await condicoes(); if (f) return f
+    if (!db().nfts.some((x) => x.id === params.id)) return erro(404, 'NAO_ENCONTRADO', 'Esse NFT não existe ou foi removido.')
+    return HttpResponse.json(avaliacoesDe(String(params.id)))
   }),
 
   // ---- favoritos ----

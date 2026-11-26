@@ -26,6 +26,9 @@ export type Nft = {
   versao: number // sobe a cada mudança de preço/disponibilidade
 }
 
+export type Avaliacao = { id: string; autor: string; nota: 1 | 2 | 3 | 4 | 5; texto: string; criadoEm: string }
+export type Avaliacoes = { media: number; total: number; itens: Avaliacao[] } // média com 1 casa; itens mais recentes primeiro
+
 export type Ordenacao = 'recentes' | 'preco_asc' | 'preco_desc' | 'em_alta' | 'nome'
 export type Aba = 'todos' | 'novos' | 'em_alta'
 

@@ -1,5 +1,5 @@
 // Fixtures determinísticas: a mesma semente gera sempre o mesmo catálogo, então testes e demonstração batem.
-import type { Carteira, Categoria, Nft } from '@/api/contracts'
+import type { Avaliacao, Avaliacoes, Carteira, Categoria, Nft } from '@/api/contracts'
 import { arteFigma } from '@/lib/imagens'
 
 export const CATEGORIAS: Omit<Categoria, 'total'>[] = [
@@ -72,4 +72,27 @@ export const CUPONS: Record<string, { percentual: number; expiraEm: string }> = 
   JUNGLE10: { percentual: 10, expiraEm: '2099-12-31T00:00:00Z' },
   BEMVINDO5: { percentual: 5, expiraEm: '2099-12-31T00:00:00Z' },
   EXPIRADO: { percentual: 20, expiraEm: '2020-01-01T00:00:00Z' },
+}
+
+// ---------- avaliações (só leitura; geradas de forma determinística a partir do id) ----------
+const AUTORES = ['@marina.coleciona', '@thiago_nft', '@lupa.art', '@kaoru', '@bia.pixels', '@rafa.cripto', '@joana.galeria', '@pedro.mint']
+const TEXTOS: Record<number, string[]> = {
+  5: ['Arte impecável, chegou na carteira em segundos.', 'Uma das melhores peças da coleção.', 'Vale cada ETH. O criador é muito cuidadoso.'],
+  4: ['Muito bonita, só queria mais variações de edição.', 'Ótima peça, a procedência deixa tudo transparente.'],
+  3: ['Bonita, mas achei o preço da edição rara alto.'],
+  2: ['Esperava mais detalhes na arte.'],
+  1: ['Não era o que eu imaginava.'],
+}
+export function avaliacoesDe(nftId: string): Avaliacoes {
+  let s = Number(nftId.replace(/\D/g, '')) || 1
+  const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280 }
+  const total = 3 + Math.floor(rnd() * 17)
+  const itens: Avaliacao[] = Array.from({ length: total }, (_, i) => {
+    const r = rnd(); const nota = (r < 0.55 ? 5 : r < 0.85 ? 4 : r < 0.94 ? 3 : r < 0.98 ? 2 : 1) as Avaliacao['nota']
+    const opcoes = TEXTOS[nota]
+    return { id: `${nftId}-av-${i}`, autor: AUTORES[Math.floor(rnd() * AUTORES.length)], nota, texto: opcoes[Math.floor(rnd() * opcoes.length)],
+      criadoEm: new Date(Date.UTC(2026, 10, 25) - Math.floor(rnd() * 120) * 86_400_000).toISOString() }
+  }).sort((a, b) => b.criadoEm.localeCompare(a.criadoEm))
+  const media = Math.round((itens.reduce((t, a) => t + a.nota, 0) / total) * 10) / 10
+  return { media, total, itens }
 }

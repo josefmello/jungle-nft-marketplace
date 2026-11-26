@@ -94,6 +94,12 @@ carteiras, preço mudando por socket, queda e volta da conexão, acessibilidade 
 Os cenários de falha são os mesmos que o avaliador pode ligar no painel, então o que o teste prova dá
 para ver com os próprios olhos.
 
+## Avaliações
+
+`GET /nfts/:id/reviews` devolve média, total e lista. São só leitura: escrever avaliação pede regra de
+quem pode avaliar (só quem comprou?) que o desafio não define. No mock elas são geradas de forma
+determinística a partir do id, então o mesmo NFT mostra sempre as mesmas.
+
 ## Limitações conhecidas
 
 - O "servidor" roda no mesmo navegador: não há concorrência real entre usuários. Os eventos de outro
