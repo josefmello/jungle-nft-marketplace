@@ -78,9 +78,12 @@ export async function resetar() { estado = await inicial(); salvar() }
 export const novoId = (prefixo: string) => `${prefixo}-${Date.now().toString(36)}-${(estado.seq++).toString(36)}`
 
 // ---------- cenário ----------
+// o ?cenario= da URL vale uma vez por carregamento de página; depois, quem manda é o painel
+let cenarioDaUrlAplicado = false
 export function cenario(): Cenario {
   try {
-    const url = new URL(location.href).searchParams.get('cenario')
+    const url = cenarioDaUrlAplicado ? null : new URL(location.href).searchParams.get('cenario')
+    cenarioDaUrlAplicado = true
     if (url && PRESETS[url]) { const c = { ...CENARIO_PADRAO, ...PRESETS[url] }; localStorage.setItem(CHAVE_CENARIO, JSON.stringify(c)); return c }
     const s = localStorage.getItem(CHAVE_CENARIO); if (s) return { ...CENARIO_PADRAO, ...JSON.parse(s) }
   } catch { /* ignora */ }
