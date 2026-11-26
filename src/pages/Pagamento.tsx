@@ -93,12 +93,14 @@ export function PaginaPagamento() {
       }
       gravar(TENTATIVA, { ...t, pedidoId: pedido.id })
       qc.setQueryData(chaves.pedido(usuario?.id ?? null, pedido.id), pedido)
+      // continua travado: o botão segue na tela até a página do pedido carregar
       navegar({ to: '/pedido/$id', params: { id: pedido.id } })
     } catch (e) {
+      enviandoRef.current = false; setEnviando(false)
       const err = e as ApiError
       toast.error('Não foi possível confirmar a compra.', { description: err.message })
       if (err.codigo === 'CONFLITO') { setEtapa('revisao'); qc.invalidateQueries({ queryKey: chaves.carrinho(usuario?.id ?? null) }) }
-    } finally { enviandoRef.current = false; setEnviando(false) }
+    }
   }
 
   if (carrinho.data && carrinho.data.itens.length === 0 && !ler<Tentativa>(TENTATIVA)?.pedidoId) return (

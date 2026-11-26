@@ -44,7 +44,7 @@ desconto percentual e taxa isso vira centavo errado. Porcentagem entra em basis 
 
 Token em memória e `localStorage`, enviado no `Authorization`. Quando qualquer resposta vem `401` com
 sessão expirada, o cliente dispara o evento `jng:sessao-expirada`; o provedor de sessão apaga o token,
-limpa o cache privado, desautentica o socket e avisa que é preciso entrar de novo. O carrinho continua.
+limpa o cache privado e o que o checkout guardou na aba (rascunho, tentativa, cupom), desautentica o socket e avisa que é preciso entrar de novo. O carrinho continua.
 Rota privada sem sessão manda para o login com `redirect`, e depois de entrar a pessoa volta para lá.
 
 ## Carrinho
@@ -62,6 +62,7 @@ atual, e uma cotação velha nunca é usada para fechar a compra.
    Se a resposta não volta (timeout, rede), a nova tentativa usa **a mesma chave** e o servidor devolve
    o mesmo pedido em vez de criar outro. Mesma chave com corpo diferente = `409`.
 3. **Clique repetido** não cria dois pedidos: o botão trava durante o envio, e a chave cobre o resto.
+   E uma cotação fecha no máximo um pedido: chave nova com a mesma cotação recebe `409`.
 4. **Refresh no meio:** se já existe pedido criado para a tentativa, a página retoma o pedido.
 
 ## Tempo real e reconciliação

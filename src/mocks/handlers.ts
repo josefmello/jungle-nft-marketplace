@@ -370,6 +370,8 @@ export const handlers = [
     const cot = db().cotacoes[b.cotacaoId]
     if (!cot || cot.usuarioId !== u.id) return erro(422, 'VALIDACAO', 'Cotação inválida. Revise o pedido.')
     if (new Date(cot.expiraEm).getTime() < Date.now()) return erro(409, 'CONFLITO', 'A cotação expirou. Revise o pedido.')
+    // uma cotação fecha no máximo um pedido (chave nova com a mesma cotação = tentativa de compra dupla)
+    if (Object.values(db().pedidos).some((x) => x.cotacaoId === cot.id && x.status !== 'recusado')) return erro(409, 'CONFLITO', 'Essa cotação já virou um pedido. Confira seus pedidos antes de comprar de novo.')
     const cart = carrinhoDoRequest(request)!
     if (cart.versao !== cot.carrinhoVersao) return erro(409, 'CONFLITO', 'Seu carrinho mudou depois da cotação. Revise o pedido.')
     for (const it of cot.itens) {

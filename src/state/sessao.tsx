@@ -1,6 +1,7 @@
 // Sessão: recuperada no refresh (token no armazenamento + conferência na API), expiração tratada no meio da
 // navegação e do checkout, e logout/troca de usuário limpando cache privado e assinaturas de tempo real.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { limparCheckoutLocal } from './checkout-local'
 import { useQueryClient } from '@tanstack/react-query'
 import type { Sessao, Usuario } from '@/api/contracts'
 import { armazenamento } from '@/api/client'
@@ -45,6 +46,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       const uid = armazenamento.sessao()?.usuario?.id ?? null
       armazenamento.salvarSessao(null)
       limparPrivado(uid)
+      limparCheckoutLocal()
       tempoReal.autenticar(null)
       setUsuario(null)
       setExpirou(true)
@@ -57,7 +59,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
 
   const entrar = useCallback(async (s: Sessao) => {
     const anterior = armazenamento.sessao()?.usuario?.id ?? null
-    if (anterior && anterior !== s.usuario.id) limparPrivado(anterior) // troca de usuário
+    if (anterior !== s.usuario.id) { if (anterior) limparPrivado(anterior); limparCheckoutLocal() } // outra pessoa: nada do checkout anterior
     const visitante = armazenamento.carrinhoVisitante()
     armazenamento.salvarSessao(s)
     setUsuario(s.usuario); setExpirou(false)
@@ -73,6 +75,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
     armazenamento.salvarSessao(null)
     tempoReal.autenticar(null)
     limparPrivado(uid)
+    limparCheckoutLocal()
     setUsuario(null)
   }, [usuario, limparPrivado])
 

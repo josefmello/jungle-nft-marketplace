@@ -1,4 +1,6 @@
 import { useEffect } from 'react'
+import { CHAVES_CHECKOUT } from '@/state/checkout-local'
+const ler = (k: string): { pedidoId?: string } | null => { try { return JSON.parse(sessionStorage.getItem(k) || 'null') } catch { return null } }
 import { Link, useParams } from '@tanstack/react-router'
 import { CheckCircle2, Loader2, XCircle } from 'lucide-react'
 import { ApiError } from '@/api/client'
@@ -21,6 +23,8 @@ export function PaginaPedido() {
   if (pedido.isPending) return <div className="mx-auto max-w-xl space-y-3" aria-busy="true" aria-label="Carregando pedido"><Skeleton className="shimmer h-24" /><Skeleton className="shimmer h-48" /></div>
   if (pedido.isError) {
     const e = pedido.error as ApiError
+    // pedido que não existe ou não é desta conta não pode prender o checkout em redirecionamento
+    if (e.status === 403 || e.status === 404) { try { if (ler(CHAVES_CHECKOUT.tentativa)?.pedidoId === id) sessionStorage.removeItem(CHAVES_CHECKOUT.tentativa) } catch { /* ignora */ } }
     return (
       <div role="alert" className="mx-auto max-w-md rounded bg-card p-8 text-center">
         <h1 className="font-bold">{e.status === 404 ? 'Pedido não encontrado' : e.status === 403 ? 'Esse pedido é de outra conta' : 'Não deu para carregar o pedido'}</h1>
