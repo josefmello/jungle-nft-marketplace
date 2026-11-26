@@ -116,7 +116,9 @@ const COMPRADORES = ['@marina.coleciona', '@thiago_nft', '@kaoru', '@bia.pixels'
 let seqAtividade = 0
 export function simularMercado() {
   if (!mercadoLigado()) return
-  const vivos = estado.nfts.filter((n) => n.edicoes.some((e) => e.disponivel > 1))
+  // o mock não reserva estoque no pedido pendente: o mercado deixa esses NFTs em paz até a confirmação
+  const reservados = new Set(Object.values(estado.pedidos).filter((p) => p.status === 'pendente').flatMap((p) => p.itens.map((i) => i.nftId)))
+  const vivos = estado.nfts.filter((n) => !reservados.has(n.id) && n.edicoes.some((e) => e.disponivel > 1))
   if (!vivos.length) return
   const n = vivos[Math.floor(Math.random() * vivos.length)]
   const e = n.edicoes.find((x) => x.disponivel > 1)!

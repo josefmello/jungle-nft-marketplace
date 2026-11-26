@@ -104,6 +104,8 @@ determinística a partir do id, então o mesmo NFT mostra sempre as mesmas.
 
 - O "servidor" roda no mesmo navegador: não há concorrência real entre usuários. Os eventos de outro
   comprador são simulados pelos cenários.
+- O mock não reserva estoque enquanto o pedido está pendente (a baixa acontece na confirmação). Para o
+  "mercado ao vivo" não vender acima do estoque nessa janela, ele não mexe em NFT com pedido pendente.
 - Base da API (`/api`) e URL do socket estão fixas no código; num deploy real viriam de variável de
   ambiente.
 - O bundle de demonstração inclui o MSW (os mocks ficam ligados no build para o avaliador navegar).

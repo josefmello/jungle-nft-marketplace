@@ -66,7 +66,11 @@ class TempoReal {
     queryClient.setQueriesData<Pagina<Nft>>({ queryKey: chaves.catalogoTodos }, (p) => p && { ...p, itens: p.itens.map((n) => (n.id === e.dados.id ? e.dados : n)) })
     // o carrinho mostra o preço atual: busca de novo para refletir preço/estoque
     queryClient.invalidateQueries({ predicate: (q) => q.queryKey[0] === 'privado' && q.queryKey[2] === 'carrinho' && !!queryClient.getQueryData<Carrinho>(q.queryKey)?.itens.some((i) => i.nftId === e.dados.id) })
-    queryClient.invalidateQueries({ predicate: (q) => q.queryKey[0] === 'privado' && q.queryKey[2] === 'cotacao' })
+    // a cotação só precisa ser refeita se o NFT que mudou está no carrinho (senão, o mercado ao vivo
+    // faria o checkout pedir cotação nova a cada poucos segundos e travar o botão de confirmar)
+    const noCarrinho = queryClient.getQueriesData<Carrinho>({ predicate: (q) => q.queryKey[0] === 'privado' && q.queryKey[2] === 'carrinho' })
+      .some(([, c]) => c?.itens.some((i) => i.nftId === e.dados.id))
+    if (noCarrinho) queryClient.invalidateQueries({ predicate: (q) => q.queryKey[0] === 'privado' && q.queryKey[2] === 'cotacao' })
     this.ouvintes.forEach((o) => o.aoNft?.(e))
   }
 

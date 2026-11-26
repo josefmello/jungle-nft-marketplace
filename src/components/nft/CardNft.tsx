@@ -40,9 +40,9 @@ export function CardNft({ nft, prioridade = false }: { nft: Nft; prioridade?: bo
           {preco === null ? <span className="text-muted-foreground">Esgotado</span>
             : <span key={mudanca?.vez} className={`-mx-1 rounded px-1 ${mudanca ? (mudanca.subiu ? 'preco-subiu' : 'preco-caiu') : ''}`}>a partir de {formatEth(preco)}</span>}
           {mudanca && (
-            <span role="status" className={`text-xs ${mudanca.subiu ? 'text-text-accent' : 'text-[#8fc79a]'}`}>
-              <span aria-hidden>{mudanca.subiu ? '↑' : '↓'} {formatEth(mudanca.dif)}</span>
-              <span className="sr-only">O preço de {nft.nome} {mudanca.subiu ? 'subiu' : 'caiu'} {formatEth(mudanca.dif)}.</span>
+            // só visual: anunciar cada mudança do catálogo no leitor de tela seria ruído (a página do NFT avisa)
+            <span aria-hidden data-mudanca={mudanca.subiu ? 'subiu' : 'caiu'} className={`text-xs ${mudanca.subiu ? 'text-text-accent' : 'text-[#8fc79a]'}`}>
+              {mudanca.subiu ? '↑' : '↓'} {formatEth(mudanca.dif)}
             </span>
           )}
         </p>

@@ -106,6 +106,9 @@ function cotar(c: Carrinho, cupomCodigo: string | null, rede: Rede, usuarioId: s
   const total = somaEth(subEth(subtotal, desconto), taxa)
   const cot: CotacaoDb = { id: novoId('quote'), usuarioId, carrinhoVersao: c.versao, itens, subtotalEth: subtotal, descontoEth: desconto, taxaRedeEth: taxa, totalEth: total, rede, cupom, expiraEm: new Date(Date.now() + 5 * 60e3).toISOString() }
   db().cotacoes[cot.id] = cot
+  // cotação expirada não serve para nada: descarta para o banco (localStorage) não crescer sem limite
+  const agora = Date.now()
+  for (const [id, c] of Object.entries(db().cotacoes)) if (new Date(c.expiraEm).getTime() < agora) delete db().cotacoes[id]
   salvar()
   return { id: cot.id, itens, subtotalEth: subtotal, descontoEth: desconto, taxaRedeEth: taxa, totalEth: total, cupom, rede, avisos, expiraEm: cot.expiraEm }
 }
