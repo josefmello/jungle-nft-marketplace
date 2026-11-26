@@ -108,4 +108,12 @@ export type ErroApi = { codigo: CodigoErro; mensagem: string; campos?: Record<st
 // ---- eventos em tempo real (Socket.IO) ----
 // identidade estável (id), recurso afetado e versão: o cliente descarta duplicatas e eventos antigos
 export type EventoNft = { id: string; tipo: 'nft.updated'; recurso: { tipo: 'nft'; id: string }; versao: number; dados: Nft; em: string }
+// Atividade do mercado (faixa "ao vivo"): informativo, sem versão. A mudança de dado em si vem no nft.updated.
+export type EventoAtividade = {
+  id: string; tipo: 'market.activity'; em: string
+  acao: 'venda' | 'preco'; nftId: string; nftNome: string
+  comprador?: string; quantidade?: number // venda
+  antesEth?: Eth; depoisEth?: Eth // preço
+}
+
 export type EventoPedido = { id: string; tipo: 'order.updated'; recurso: { tipo: 'order'; id: string }; versao: number; dados: Pedido; usuarioId: string; em: string }

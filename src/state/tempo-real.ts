@@ -3,13 +3,13 @@
 // - ordem: cada recurso tem versão; evento mais velho que o que já temos é ignorado (nunca regride)
 // - reconexão: ao voltar, reconcilia os recursos ativos com a API REST (invalidateQueries)
 import { io, type Socket } from 'socket.io-client'
-import type { EventoNft, EventoPedido, Nft, Pagina, Pedido, Carrinho } from '@/api/contracts'
+import type { EventoAtividade, EventoNft, EventoPedido, Nft, Pagina, Pedido, Carrinho } from '@/api/contracts'
 import { queryClient } from './query-client'
 import { chaves } from './keys'
 
 const URL = import.meta.env.VITE_REALTIME_URL || 'wss://tempo-real.kurio.test'
 
-type Ouvinte = { aoNft?: (e: EventoNft) => void; aoPedido?: (e: EventoPedido) => void; aoConexao?: (online: boolean) => void }
+type Ouvinte = { aoNft?: (e: EventoNft) => void; aoPedido?: (e: EventoPedido) => void; aoConexao?: (online: boolean) => void; aoAtividade?: (recentes: EventoAtividade[]) => void }
 
 class TempoReal {
   private socket: Socket | null = null
@@ -19,6 +19,8 @@ class TempoReal {
   private versaoPedido = new Map<string, number>()
   private ouvintes = new Set<Ouvinte>()
   online = false
+  /** últimas atividades do mercado (mais recente primeiro), para a faixa ao vivo sobreviver à navegação */
+  atividades: EventoAtividade[] = []
 
   conectar() {
     if (this.socket) return
@@ -36,6 +38,7 @@ class TempoReal {
     s.on('disconnect', () => { this.online = false; this.ouvintes.forEach((o) => o.aoConexao?.(false)) })
     s.on('nft.updated', (e: EventoNft) => this.receberNft(e))
     s.on('order.updated', (e: EventoPedido) => this.receberPedido(e))
+    s.on('market.activity', (e: EventoAtividade) => this.receberAtividade(e))
   }
 
   /** troca de usuário/logout: o socket passa a valer para o novo token (ou nenhum) */
@@ -65,6 +68,12 @@ class TempoReal {
     queryClient.invalidateQueries({ predicate: (q) => q.queryKey[0] === 'privado' && q.queryKey[2] === 'carrinho' && !!queryClient.getQueryData<Carrinho>(q.queryKey)?.itens.some((i) => i.nftId === e.dados.id) })
     queryClient.invalidateQueries({ predicate: (q) => q.queryKey[0] === 'privado' && q.queryKey[2] === 'cotacao' })
     this.ouvintes.forEach((o) => o.aoNft?.(e))
+  }
+
+  receberAtividade(e: EventoAtividade) {
+    if (!this.novo(e.id)) return
+    this.atividades = [e, ...this.atividades].slice(0, 8)
+    this.ouvintes.forEach((o) => o.aoAtividade?.(this.atividades))
   }
 
   receberPedido(e: EventoPedido) {

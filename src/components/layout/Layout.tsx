@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { FaixaAoVivo } from './FaixaAoVivo'
 import { Outlet, useNavigate, useRouterState } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { useSessao } from '@/state/sessao'
@@ -26,6 +27,7 @@ export function Layout() {
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground">Pular para o conteúdo</a>
       <div className="mx-auto w-full max-w-[1440px] px-4 md:px-8 xl:px-[120px]">
         <Cabecalho />
+        <FaixaAoVivo />
         <main id="conteudo" className="py-6">
           <Outlet />
         </main>

@@ -22,6 +22,10 @@ export function Cabecalho() {
   const [busca, setBusca] = useState('')
   const [buscaAberta, setBuscaAberta] = useState(false)
   const qtd = carrinho.data?.itens.reduce((s, i) => s + i.quantidade, 0) ?? 0
+  // o selo dá um pulinho quando entra item (não no primeiro carregamento nem quando sai)
+  const [qtdVista, setQtdVista] = useState<number | null>(null) // null = carrinho ainda não carregou
+  const [pulo, setPulo] = useState(0)
+  if (carrinho.isFetched && qtd !== qtdVista) { if (qtdVista !== null && qtd > qtdVista) setPulo(pulo + 1); setQtdVista(qtd) }
 
   const buscar = (e: React.FormEvent) => {
     e.preventDefault()
@@ -57,7 +61,7 @@ export function Cabecalho() {
         )}
         <Link to="/carrinho" aria-label={`Carrinho, ${qtd} ${qtd === 1 ? 'item' : 'itens'}`} className={buttonVariants({ variant: 'ghost', size: 'icon', className: 'relative' })}>
           <ShoppingCart className="size-5" />
-          {qtd > 0 && <span aria-hidden className="absolute -right-0.5 -top-0.5 grid size-4 place-items-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">{qtd}</span>}
+          {qtd > 0 && <span key={pulo} aria-hidden className={`${pulo ? 'selo-pulo ' : ''}absolute -right-0.5 -top-0.5 grid size-4 place-items-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground`}>{qtd}</span>}
         </Link>
         {usuario ? (
           <DropdownMenu>

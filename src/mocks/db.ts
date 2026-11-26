@@ -1,6 +1,6 @@
 // "Banco" da API simulada. Fica na camada de rede (MSW): componentes, hooks e Axios nunca leem daqui.
 // Persistido no localStorage pra sobreviver a refresh; reset() volta ao cenário conhecido.
-import type { Carrinho, Carteira, EventoNft, EventoPedido, Nft, Pedido, Usuario } from '@/api/contracts'
+import type { Carrinho, Carteira, EventoAtividade, EventoNft, EventoPedido, Nft, Pedido, Usuario } from '@/api/contracts'
 import { CARTEIRAS_SEED, gerarNfts, USUARIOS_SEED } from './fixtures'
 
 const CHAVE = 'jng-mock-db-v2'
@@ -92,7 +92,7 @@ export function cenario(): Cenario {
 export function definirCenario(c: Partial<Cenario>) { try { localStorage.setItem(CHAVE_CENARIO, JSON.stringify({ ...cenario(), ...c })) } catch { /* ignora */ } }
 
 // ---------- eventos de tempo real ----------
-type Ouvinte = { aoNft: (e: EventoNft) => void; aoPedido: (e: EventoPedido) => void }
+type Ouvinte = { aoNft: (e: EventoNft) => void; aoPedido: (e: EventoPedido) => void; aoAtividade?: (e: EventoAtividade) => void }
 const ouvintes = new Set<Ouvinte>()
 export function ouvir(o: Ouvinte) { ouvintes.add(o); return () => ouvintes.delete(o) }
 
@@ -106,4 +106,31 @@ export function emitirPedido(p: Pedido & { usuarioId: string; corpoHash?: string
   const { usuarioId, corpoHash: _c, ...pub } = p
   const ev: EventoPedido = { id: `ev-order-${p.id}-v${p.versao}`, tipo: 'order.updated', recurso: { tipo: 'order', id: p.id }, versao: p.versao, dados: pub as Pedido, usuarioId, em: new Date().toISOString() }
   for (const o of ouvintes) o.aoPedido(ev)
+}
+
+// ---------- mercado ao vivo (outros colecionadores comprando, preços mudando) ----------
+// Muda o banco de verdade (estoque e preço) e avisa pelos mesmos canais de um servidor real.
+// Desligado com localStorage jng-mock-mercado=off (os testes E2E desligam para ter dados estáveis).
+export const mercadoLigado = () => { try { return localStorage.getItem('jng-mock-mercado') !== 'off' } catch { return true } }
+const COMPRADORES = ['@marina.coleciona', '@thiago_nft', '@kaoru', '@bia.pixels', '@rafa.cripto', '@joana.galeria', '@pedro.mint', '@lupa.art']
+let seqAtividade = 0
+export function simularMercado() {
+  if (!mercadoLigado()) return
+  const vivos = estado.nfts.filter((n) => n.edicoes.some((e) => e.disponivel > 1))
+  if (!vivos.length) return
+  const n = vivos[Math.floor(Math.random() * vivos.length)]
+  const e = n.edicoes.find((x) => x.disponivel > 1)!
+  const base = { id: `ev-mkt-${Date.now().toString(36)}-${seqAtividade++}`, tipo: 'market.activity' as const, em: new Date().toISOString(), nftId: n.id, nftNome: n.nome }
+  let ev: EventoAtividade
+  if (Math.random() < 0.65) {
+    atualizarNft(n.id, (x) => { x.edicoes.find((y) => y.id === e.id)!.disponivel -= 1 })
+    ev = { ...base, acao: 'venda', comprador: COMPRADORES[Math.floor(Math.random() * COMPRADORES.length)], quantidade: 1 }
+  } else {
+    const antes = e.precoEth
+    const fator = 1 + (Math.random() < 0.5 ? -1 : 1) * (0.04 + Math.random() * 0.08)
+    const depois = String(Math.max(0.01, Math.round(Number(antes) * fator * 100) / 100))
+    atualizarNft(n.id, (x) => { x.edicoes.find((y) => y.id === e.id)!.precoEth = depois })
+    ev = { ...base, acao: 'preco', antesEth: antes, depoisEth: depois }
+  }
+  for (const o of ouvintes) o.aoAtividade?.(ev)
 }

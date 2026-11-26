@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
 // Testes E2E rodam contra o app com os mocks do MSW. Cada teste começa com navegador limpo
-// (contexto novo = localStorage vazio = banco simulado no estado inicial).
+// (contexto novo = banco simulado no estado inicial; só a chave que desliga o mercado ao vivo vem marcada).
 export default defineConfig({
   testDir: './tests/e2e',
   timeout: 45_000,
@@ -14,6 +14,9 @@ export default defineConfig({
     baseURL: 'http://localhost:5190',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
+    // o "mercado ao vivo" do mock muda preço e estoque sozinho; nos testes ele começa desligado
+    // (quem testa a faixa ao vivo liga de propósito)
+    storageState: { cookies: [], origins: [{ origin: 'http://localhost:5190', localStorage: [{ name: 'jng-mock-mercado', value: 'off' }] }] },
     locale: 'pt-BR',
     timezoneId: 'America/Sao_Paulo',
   },

@@ -2,7 +2,7 @@
 // O app usa o socket.io-client de verdade (com transporte só websocket, ver ARCHITECTURE.md).
 import { ws } from 'msw'
 import { toSocketIo } from '@mswjs/socket.io-binding'
-import { carregar, db, ouvir } from './db'
+import { carregar, db, ouvir, simularMercado } from './db'
 
 export const URL_TEMPO_REAL = 'wss://tempo-real.kurio.test'
 // o socket.io-client abre wss://.../socket.io/?EIO=4&transport=websocket (a query não faz parte do caminho)
@@ -23,7 +23,12 @@ export const socketHandler = link.addEventListener('connection', async (connecti
 
   const parar = ouvir({
     aoNft: (ev) => io.client.emit('nft.updated', ev),
+    aoAtividade: (ev) => io.client.emit('market.activity', ev),
     aoPedido: (ev) => { if (usuarioId && ev.usuarioId === usuarioId) { const { usuarioId: _u, ...semDono } = ev; io.client.emit('order.updated', semDono) } },
   })
-  connection.client.addEventListener('close', () => parar())
+  // um movimento a cada 6–12 s enquanto a conexão estiver aberta
+  let timer = 0
+  const agendar = () => { timer = window.setTimeout(() => { simularMercado(); agendar() }, 6000 + Math.random() * 6000) }
+  agendar()
+  connection.client.addEventListener('close', () => { parar(); clearTimeout(timer) })
 })

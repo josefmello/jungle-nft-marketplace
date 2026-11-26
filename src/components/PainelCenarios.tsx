@@ -15,6 +15,7 @@ const PRESETS = [
 
 export function PainelCenarios() {
   const [atual, setAtual] = useState(() => { try { return new URL(location.href).searchParams.get('cenario') || localStorage.getItem('jng-mock-cenario-nome') || 'padrao' } catch { return 'padrao' } })
+  const [mercado, setMercado] = useState(() => { try { return localStorage.getItem('jng-mock-mercado') !== 'off' } catch { return true } })
   if (import.meta.env.VITE_MOCKS === 'off') return null
 
   const escolher = async (nome: string) => {
@@ -37,6 +38,8 @@ export function PainelCenarios() {
     dispararMudancaDePreco(c?.itens[0].nftId ?? 'nft-1', c?.itens[0].edicaoId)
   }
 
+  const alternarMercado = (on: boolean) => { try { if (on) localStorage.removeItem('jng-mock-mercado'); else localStorage.setItem('jng-mock-mercado', 'off') } catch { /* ignora */ } setMercado(on) }
+
   return (
     <Sheet>
       <SheetTrigger render={<Button size="icon" variant="outline" className="fixed bottom-4 left-4 z-40 rounded-full" aria-label="Abrir painel de cenários da demonstração" />}><FlaskConical className="size-4" /></SheetTrigger>
@@ -56,6 +59,10 @@ export function PainelCenarios() {
           </fieldset>
           <div className="space-y-2">
             <p className="text-sm font-bold">Eventos em tempo real</p>
+            <label className="flex items-center gap-2 py-1 text-sm">
+              <input type="checkbox" checked={mercado} onChange={(e) => alternarMercado(e.target.checked)} />
+              Mercado ao vivo (outros colecionadores comprando, preços mudando)
+            </label>
             <Button size="sm" variant="outline" className="w-full" onClick={mudarPreco}>Mudar preço do 1º item do carrinho</Button>
             <Button size="sm" variant="outline" className="w-full" onClick={() => tempoReal.desconectar()}>Derrubar conexão</Button>
             <Button size="sm" variant="outline" className="w-full" onClick={() => tempoReal.reconectar()}>Reconectar</Button>

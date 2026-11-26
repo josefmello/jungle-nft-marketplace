@@ -143,4 +143,22 @@
 .shimmer { position: relative; overflow: hidden; }
 .shimmer::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%);
   background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.07), transparent); animation: shimmer 1.4s infinite; }
-@media (prefers-reduced-motion: reduce) { .shimmer::after { animation: none; } }
+/* ---- vida: tudo curto e sutil; some com "reduzir animações" ---- */
+@keyframes ao-vivo-pulso { 0%, 100% { opacity: 1 } 50% { opacity: .35 } }
+@keyframes ao-vivo-entra { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+@keyframes coracao-pop { 0% { transform: scale(1) } 40% { transform: scale(1.35) } 100% { transform: scale(1) } }
+@keyframes selo-pulo { 0% { transform: scale(1) } 40% { transform: scale(1.5) } 100% { transform: scale(1) } }
+@keyframes imagem-aparece { from { opacity: 0 } to { opacity: 1 } }
+@keyframes preco-subiu { 0% { background: color-mix(in oklab, var(--color-primary) 45%, transparent) } 100% { background: transparent } }
+@keyframes preco-caiu { 0% { background: color-mix(in oklab, #8fc79a 45%, transparent) } 100% { background: transparent } }
+.ao-vivo-ponto { animation: ao-vivo-pulso 1.6s ease-in-out infinite }
+.ao-vivo-item:first-child { animation: ao-vivo-entra .35s ease-out }
+.coracao-pop { animation: coracao-pop .35s ease-out }
+.selo-pulo { animation: selo-pulo .4s ease-out }
+.imagem-aparece { animation: imagem-aparece .3s ease-out }
+.preco-subiu { animation: preco-subiu 2.4s ease-out }
+.preco-caiu { animation: preco-caiu 2.4s ease-out }
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer::after, .ao-vivo-ponto, .ao-vivo-item:first-child, .coracao-pop, .selo-pulo, .imagem-aparece, .preco-subiu, .preco-caiu { animation: none; }
+}
