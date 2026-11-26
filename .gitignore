@@ -27,3 +27,7 @@ dist-ssr
 playwright-report
 test-results
 blob-report
+
+# lighthouse: só o resumo e um relatório de cada perfil vão pro repositório
+lighthouse/*-2.html
+lighthouse/*-3.html

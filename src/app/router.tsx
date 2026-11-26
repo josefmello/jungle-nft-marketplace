@@ -1,16 +1,11 @@
-import { createRootRouteWithContext, createRoute, createRouter, redirect } from '@tanstack/react-router'
+import { createRootRouteWithContext, createRoute, createRouter, lazyRouteComponent, redirect } from '@tanstack/react-router'
 import type { Aba, Ordenacao } from '@/api/contracts'
 import { armazenamento } from '@/api/client'
 import type { useSessao } from '@/state/sessao'
 import { Layout } from '@/components/layout/Layout'
 import { PaginaNaoEncontrada } from '@/pages/NaoEncontrada'
 import { PaginaInicio } from '@/pages/Inicio'
-import { PaginaNft } from '@/pages/Nft'
-import { PaginaCarrinho } from '@/pages/Carrinho'
-import { PaginaPagamento } from '@/pages/Pagamento'
-import { PaginaPedido } from '@/pages/Pedido'
-import { PaginaPerfil } from '@/pages/Perfil'
-import { PaginaCarteiras } from '@/pages/Carteiras'
+// a Início vai no pacote principal (é a primeira tela); as demais páginas baixam sob demanda
 
 type Contexto = { sessao: ReturnType<typeof useSessao> }
 
@@ -40,17 +35,17 @@ const inicio = createRoute({
   component: PaginaInicio,
 })
 
-const nft = createRoute({ getParentRoute: () => raiz, path: '/nft/$id', component: PaginaNft })
-const carrinho = createRoute({ getParentRoute: () => raiz, path: '/carrinho', component: PaginaCarrinho })
+const nft = createRoute({ getParentRoute: () => raiz, path: '/nft/$id', component: lazyRouteComponent(() => import('@/pages/Nft'), 'PaginaNft') })
+const carrinho = createRoute({ getParentRoute: () => raiz, path: '/carrinho', component: lazyRouteComponent(() => import('@/pages/Carrinho'), 'PaginaCarrinho') })
 
 // rotas privadas: sem sessão, vai para o login e volta para cá depois
 const exigirSessao = ({ location }: { location: { href: string } }) => {
   if (!armazenamento.token()) throw redirect({ to: '/', search: { entrar: 'login', redirect: location.href } })
 }
-const pagamento = createRoute({ getParentRoute: () => raiz, path: '/pagamento', beforeLoad: exigirSessao, component: PaginaPagamento })
-const pedido = createRoute({ getParentRoute: () => raiz, path: '/pedido/$id', beforeLoad: exigirSessao, component: PaginaPedido })
-const perfil = createRoute({ getParentRoute: () => raiz, path: '/perfil', beforeLoad: exigirSessao, component: PaginaPerfil })
-const carteiras = createRoute({ getParentRoute: () => raiz, path: '/perfil/carteiras', beforeLoad: exigirSessao, component: PaginaCarteiras })
+const pagamento = createRoute({ getParentRoute: () => raiz, path: '/pagamento', beforeLoad: exigirSessao, component: lazyRouteComponent(() => import('@/pages/Pagamento'), 'PaginaPagamento') })
+const pedido = createRoute({ getParentRoute: () => raiz, path: '/pedido/$id', beforeLoad: exigirSessao, component: lazyRouteComponent(() => import('@/pages/Pedido'), 'PaginaPedido') })
+const perfil = createRoute({ getParentRoute: () => raiz, path: '/perfil', beforeLoad: exigirSessao, component: lazyRouteComponent(() => import('@/pages/Perfil'), 'PaginaPerfil') })
+const carteiras = createRoute({ getParentRoute: () => raiz, path: '/perfil/carteiras', beforeLoad: exigirSessao, component: lazyRouteComponent(() => import('@/pages/Carteiras'), 'PaginaCarteiras') })
 
 const arvore = raiz.addChildren([inicio, nft, carrinho, pagamento, pedido, perfil, carteiras])
 

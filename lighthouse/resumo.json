@@ -1,0 +1,64 @@
+{
+  "mobile": {
+    "performance": 99,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "lcpMs": 1761,
+    "cls": 0.008,
+    "tbtMs": 35,
+    "rodadas": {
+      "performance": [
+        99,
+        99,
+        99
+      ],
+      "accessibility": [
+        100,
+        100,
+        100
+      ],
+      "best-practices": [
+        100,
+        100,
+        100
+      ],
+      "seo": [
+        100,
+        100,
+        100
+      ]
+    }
+  },
+  "desktop": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "lcpMs": 654,
+    "cls": 0.003,
+    "tbtMs": 0,
+    "rodadas": {
+      "performance": [
+        100,
+        100,
+        100
+      ],
+      "accessibility": [
+        100,
+        100,
+        100
+      ],
+      "best-practices": [
+        100,
+        100,
+        100
+      ],
+      "seo": [
+        100,
+        100,
+        100
+      ]
+    }
+  }
+}

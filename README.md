@@ -23,6 +23,7 @@ npm run dev            # http://localhost:5173
 | `npm test` | Playwright, desktop (1440) e mobile (Pixel 7) |
 | `npm run test:ui` | Playwright em modo interativo |
 | `npm run build` / `npm run preview` | build de produção e servidor local dele |
+| `npm run lighthouse` | Lighthouse no build: 3 rodadas por perfil, mediana em `lighthouse/resumo.json` |
 
 Na primeira vez: `npx playwright install chromium`.
 
@@ -53,6 +54,17 @@ condições ruins de rede e de negócio, para ver como a interface reage:
 | `pagamento-recusado` | o pedido termina como recusado |
 
 "Restaurar dados iniciais", no mesmo painel, volta o banco ao estado inicial.
+
+## Lighthouse
+
+Build de produção, mediana de 3 rodadas, página inicial (relatórios em [`lighthouse/`](lighthouse/)):
+
+| perfil | desempenho | acessibilidade | boas práticas | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| celular | 99 | 100 | 100 | 100 | 1,8 s | 0,008 | 35 ms |
+| desktop | 100 | 100 | 100 | 100 | 0,7 s | 0,003 | 0 ms |
+
+As páginas além da inicial são carregadas sob demanda (cada uma tem 5–9 KB).
 
 ## Stack
 

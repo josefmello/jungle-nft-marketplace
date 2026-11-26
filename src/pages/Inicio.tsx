@@ -56,7 +56,8 @@ export function PaginaInicio() {
         <img src={arteSvg(42, 0)} alt="Arte em destaque da coleção Kurio" width={360} height={360} fetchPriority="high" className="hidden aspect-square w-[360px] rounded-2xl object-cover md:block" />
       </section>
 
-      <section id="catalogo" className="grid scroll-mt-4 gap-8 lg:grid-cols-[280px_1fr]" aria-label="Catálogo de NFTs">
+      <section id="catalogo" className="grid scroll-mt-4 gap-8 lg:grid-cols-[280px_1fr]" aria-labelledby="titulo-catalogo">
+        <h2 id="titulo-catalogo" className="sr-only">Catálogo de NFTs</h2>
         {/* filtros */}
         <aside className="h-fit space-y-6 rounded bg-card p-4" aria-label="Filtros">
           <fieldset>
