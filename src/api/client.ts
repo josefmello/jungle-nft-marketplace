@@ -34,7 +34,14 @@ export class ApiError extends Error {
 }
 
 http.interceptors.response.use(
-  (r) => r,
+  // a API sempre responde JSON. Qualquer outra coisa (ex.: a página HTML do site quando a chamada não
+  // chega ao servidor) vira erro tratado, em vez de dado "válido" que quebra a tela adiante
+  (r) => {
+    const tipo = String(r.headers['content-type'] ?? '')
+    if (r.status !== 204 && r.data !== '' && r.data !== undefined && !tipo.includes('json'))
+      return Promise.reject(new ApiError(r.status, 'FALHA_TRANSITORIA', 'O servidor respondeu algo inesperado. Tente de novo.'))
+    return r
+  },
   (e: AxiosError<ErroApi>) => {
     if (axios.isCancel(e)) return Promise.reject(e)
     if (e.code === 'ECONNABORTED' || e.code === 'ETIMEDOUT') return Promise.reject(new ApiError(0, 'TIMEOUT', 'O servidor demorou para responder.'))
