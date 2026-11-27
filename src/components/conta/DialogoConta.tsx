@@ -62,7 +62,7 @@ export function DialogoConta() {
           aria-invalid={!!erros[id]} aria-describedby={erros[id] ? `conta-${id}-erro` : undefined}
           className="h-10 w-full rounded border border-input bg-background px-3 pr-10 text-sm" />
         {tipo === 'password' && id === 'senha' && (
-          <button type="button" onClick={() => setVerSenha(!verSenha)} aria-label={verSenha ? 'Esconder senha' : 'Mostrar senha'} className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground">
+          <button type="button" onClick={() => setVerSenha(!verSenha)} aria-label={verSenha ? 'Esconder senha' : 'Mostrar senha'} className="absolute right-1 top-1/2 grid size-8 -translate-y-1/2 place-items-center text-muted-foreground">
             {verSenha ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
           </button>
         )}

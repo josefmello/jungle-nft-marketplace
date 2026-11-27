@@ -42,9 +42,9 @@ export function PainelCenarios() {
 
   return (
     <Sheet>
-      <SheetTrigger render={<Button size="icon" variant="outline" className="fixed bottom-4 left-4 z-40 rounded-full" aria-label="Abrir painel de cenários da demonstração" />}><FlaskConical className="size-4" /></SheetTrigger>
-      <SheetContent side="left" className="overflow-y-auto bg-card">
-        <SheetHeader>
+      <SheetTrigger render={<Button size="icon" variant="outline" className="fixed bottom-4 right-4 z-40 rounded-full shadow-lg" aria-label="Abrir painel de cenários da demonstração" />}><FlaskConical className="size-4" /></SheetTrigger>
+      <SheetContent side="right" className="overflow-y-auto bg-card">
+        <SheetHeader className="pr-12">
           <SheetTitle>Cenários da demonstração</SheetTitle>
           <SheetDescription>Mocks do MSW. Também dá para usar a URL: <code>?cenario=nome</code>.</SheetDescription>
         </SheetHeader>
@@ -63,7 +63,7 @@ export function PainelCenarios() {
               <input type="checkbox" checked={mercado} onChange={(e) => alternarMercado(e.target.checked)} />
               Mercado ao vivo (outros colecionadores comprando, preços mudando)
             </label>
-            <Button size="sm" variant="outline" className="w-full" onClick={mudarPreco}>Mudar preço do 1º item do carrinho</Button>
+            <Button size="sm" variant="outline" className="h-auto w-full whitespace-normal py-1.5" onClick={mudarPreco}>Mudar preço do 1º item do carrinho</Button>
             <Button size="sm" variant="outline" className="w-full" onClick={() => tempoReal.desconectar()}>Derrubar conexão</Button>
             <Button size="sm" variant="outline" className="w-full" onClick={() => tempoReal.reconectar()}>Reconectar</Button>
           </div>

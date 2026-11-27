@@ -146,7 +146,7 @@ export function PaginaInicio() {
                   {d.itens.map((n, i) => <CardNft key={n.id} nft={n} prioridade={i < 3} />)}
                 </div>
                 {d.totalPaginas > 1 && (
-                  <nav aria-label="Paginação" className="mt-6 flex items-center justify-end gap-1">
+                  <nav aria-label="Paginação" className="mt-6 flex flex-wrap items-center justify-center gap-1 sm:justify-end">
                     <Button variant="ghost" size="icon" aria-label="Página anterior" disabled={d.pagina <= 1} onClick={() => mudar({ pagina: d.pagina - 1 > 1 ? d.pagina - 1 : undefined }, true)}><ChevronLeft className="size-4" /></Button>
                     {Array.from({ length: d.totalPaginas }, (_, i) => i + 1).map((p) => (
                       <Button key={p} size="icon" variant={p === d.pagina ? 'default' : 'ghost'} aria-current={p === d.pagina ? 'page' : undefined} aria-label={`Página ${p}`}

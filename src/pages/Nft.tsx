@@ -90,7 +90,7 @@ function DetalheNft({ id }: { id: string }) {
             {edicao && <p className="mt-2 text-xl font-bold text-text-accent">{formatEth(edicao.precoEth)}</p>}
             {avaliacoes.data && (
               <button type="button" aria-label={`${avaliacoes.data.total} avaliações de colecionadores, nota média ${avaliacoes.data.media.toLocaleString('pt-BR', { minimumFractionDigits: 1 })} de 5`} onClick={() => { setAba('avaliacoes'); document.getElementById('sobre-nft')?.scrollIntoView({ behavior: 'smooth' }) }}
-                className="mt-1 inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-text-accent">
+                className="mt-1 inline-flex min-h-8 items-center gap-2 text-xs text-muted-foreground hover:text-text-accent">
                 <Estrelas nota={avaliacoes.data.media} tamanho="size-3" />
                 <span aria-hidden>{avaliacoes.data.total} avaliações de colecionadores</span>
               </button>
@@ -150,7 +150,7 @@ function DetalheNft({ id }: { id: string }) {
         <TabsContent value="detalhes">
         <p className="text-sm leading-6 text-muted-foreground">{n.descricao}</p>
         <div className="mt-6 overflow-x-auto">
-        <table className="w-full min-w-[420px] text-left text-sm">
+        <table className="w-full text-left text-xs sm:text-sm">
           <caption className="sr-only">Edições de {n.nome}</caption>
           <thead className="text-xs text-muted-foreground"><tr><th scope="col" className="pb-2 font-normal">Edição</th><th scope="col" className="pb-2 font-normal">Preço</th><th scope="col" className="pb-2 font-normal">Disponível</th><th scope="col" className="pb-2 font-normal">Limite por pedido</th></tr></thead>
           <tbody>

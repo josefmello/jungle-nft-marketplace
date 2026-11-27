@@ -39,7 +39,7 @@ As senhas são guardadas como hash SHA-256 no banco simulado; nada disso é cred
 
 ## Cenários de falha
 
-O painel **Cenários da demonstração** (canto da tela, só com os mocks ligados) ou `?cenario=<nome>` na URL liga
+O painel **Cenários da demonstração** (botão redondo no canto inferior direito, só com os mocks ligados) ou `?cenario=<nome>` na URL liga
 condições ruins de rede e de negócio, para ver como a interface reage:
 
 | cenário | o que acontece |
