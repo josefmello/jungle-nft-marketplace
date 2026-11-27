@@ -140,13 +140,17 @@ function DetalheNft({ id }: { id: string }) {
       </div>
 
       <Tabs id="sobre-nft" value={aba} onValueChange={(v) => setAba(v as 'detalhes' | 'avaliacoes')} className="mt-12 rounded bg-card p-6">
-        <TabsList activateOnFocus variant="line" className="w-full justify-start gap-6 border-b border-border" aria-label="Sobre o NFT">
+        <TabsList activateOnFocus variant="line" className="w-full justify-start gap-4 border-b border-border sm:gap-6" aria-label="Sobre o NFT">
           <TabsTrigger value="detalhes" className="flex-none font-bold">Detalhes do NFT</TabsTrigger>
-          <TabsTrigger value="avaliacoes" className="flex-none font-bold">Avaliações de colecionadores{avaliacoes.data ? ` (${avaliacoes.data.total})` : ''}</TabsTrigger>
+          <TabsTrigger value="avaliacoes" className="flex-none font-bold" aria-label={`Avaliações de colecionadores${avaliacoes.data ? ` (${avaliacoes.data.total})` : ''}`}>
+            {/* no celular o rótulo encurta para caber; o leitor de tela ouve o nome completo */}
+            <span className="sm:hidden">Avaliações</span><span className="hidden sm:inline">Avaliações de colecionadores</span>{avaliacoes.data ? ` (${avaliacoes.data.total})` : ''}
+          </TabsTrigger>
         </TabsList>
         <TabsContent value="detalhes">
         <p className="text-sm leading-6 text-muted-foreground">{n.descricao}</p>
-        <table className="mt-6 w-full text-left text-sm">
+        <div className="mt-6 overflow-x-auto">
+        <table className="w-full min-w-[420px] text-left text-sm">
           <caption className="sr-only">Edições de {n.nome}</caption>
           <thead className="text-xs text-muted-foreground"><tr><th scope="col" className="pb-2 font-normal">Edição</th><th scope="col" className="pb-2 font-normal">Preço</th><th scope="col" className="pb-2 font-normal">Disponível</th><th scope="col" className="pb-2 font-normal">Limite por pedido</th></tr></thead>
           <tbody>
@@ -158,6 +162,7 @@ function DetalheNft({ id }: { id: string }) {
             ))}
           </tbody>
         </table>
+        </div>
         </TabsContent>
         <TabsContent value="avaliacoes">
           <ListaAvaliacoes dados={avaliacoes.data} carregando={avaliacoes.isPending} erro={avaliacoes.isError} />
